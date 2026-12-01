@@ -175,6 +175,8 @@ async def receive_wrong_word_event(
     request_body: WrongWordEventRequest,
     request: Request,
 ) -> WrongWordEventResponse:
+    if not request.app.state.wrong_word_processor_enabled:
+        raise HTTPException(status_code=503, detail="wrong_word_processor_disabled")
     try:
         response = await asyncio.to_thread(
             request.app.state.wrong_word_strategy.enqueue_event,

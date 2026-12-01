@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     cloze_batch_size: int = 3
     cloze_request_timeout_seconds: float = 300.0
     wrong_word_max_batches_per_wake: int = 10
+    wrong_word_processor_enabled: bool = True
     wrong_word_max_retries: int = 3
     wrong_word_processing_timeout_seconds: float = 600.0
     cloze_generate_url: str = "http://127.0.0.1:6012/api/external/sentence-cloze/generate"

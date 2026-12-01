@@ -103,3 +103,8 @@ dump.rdb
 appendonly.aof
 appendonlydir/
 tts_audio/
+.mgw/
+.codex/config.toml
+.cursor/mcp.json
+.agents/mcp_config.json
+.grok/config.toml

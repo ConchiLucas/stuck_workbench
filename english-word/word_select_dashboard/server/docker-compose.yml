@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     image: word-select-dashboard:1.0.0
     container_name: word-select-dashboard
-    restart: unless-stopped
+    restart: "no"
     labels:
       easy-deploy.project: "word-select-dashboard"
       easy-deploy.container: "word-select-dashboard"

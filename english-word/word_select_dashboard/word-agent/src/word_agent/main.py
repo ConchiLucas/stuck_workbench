@@ -12,15 +12,19 @@ from word_agent.services.wrong_word_strategy import WrongWordStrategyService
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    strategy = WrongWordStrategyService(get_settings())
+    settings = get_settings()
+    strategy = WrongWordStrategyService(settings)
     processor = WrongWordEventProcessor(strategy)
     app.state.wrong_word_strategy = strategy
     app.state.wrong_word_processor = processor
-    await processor.start()
+    app.state.wrong_word_processor_enabled = settings.wrong_word_processor_enabled
+    if settings.wrong_word_processor_enabled:
+        await processor.start()
     try:
         yield
     finally:
-        await processor.stop()
+        if settings.wrong_word_processor_enabled:
+            await processor.stop()
 
 
 def create_app() -> FastAPI:
