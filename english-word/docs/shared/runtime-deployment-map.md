@@ -56,3 +56,17 @@ $EDITOR .env.local
 - 文档不记录真实密码、Token、模型 Key 或对象存储密钥。
 - 部署文件包含敏感值时，应通过环境变量或本机受控配置注入，并限制版本库暴露。
 - 修改端口、代理或服务名后同步更新请求寻址与相关链路文档。
+
+## 2026-12-05 · 对象存储凭据注入
+
+受版本控制的 Word Agent Compose 与 Go `config.docker.yaml` 不再保存 MinIO 访问凭据。Word Agent Compose 必须由现有私有运行配置提供 `MINIO_ACCESS_KEY` 和 `MINIO_SECRET_KEY`，缺少时 Compose 校验失败；它们映射为容器内的 `WORD_AGENT_MINIO_ACCESS_KEY_ID` 和 `WORD_AGENT_MINIO_SECRET_ACCESS_KEY`。Go 配置中的对应值留空，由已有 Viper 环境绑定读取同名 `MINIO_ACCESS_KEY` 和 `MINIO_SECRET_KEY`，不会将 YAML 中的 `${...}` 当成环境变量展开。
+
+本次仅整理源码配置，不修改 `.env.local`、既有登录部署派生配置或运行容器，也不轮换凭据。已进入 Git 历史的旧凭据不会因本次文件修改而从历史中消失；如需轮换，须另行协调对象存储及使用方。
+
+## 2026-11-21 · MacBook 用户登录自启动
+
+用户授权建立独立网关空间 `english-word-workforce`。Book 使用既有登录项 `com.conchi.english-projects.autostart`，通过原本机 Launcher 管理六项 Compose。登录后一次执行，不持续保活；先等待已有 Docker 及 Mini PostgreSQL/Redis/MinIO，再按登记依赖启动三个前端和三个后端。仅启动已有镜像，不执行正常全量部署中的构建、迁移或 CLI Runner。
+
+私有部署派生物位于根 `.runtime-config/mgw-login.compose.json`、`mgw-login.launcher.json`、`dashboard.login.yaml`，均不提交，机器差异仍来自根 `.env.local`。Go 私有登录配置关闭自动迁移，启动不从 YAML 植入 AI 配置；Word Agent 登录镜像明确设置 `WORD_AGENT_WRONG_WORD_PROCESSOR_ENABLED=false`，不恢复或消费错词任务。全部新容器 restart=no、宿主端口绑定127.0.0.1，旧停止容器保留。正常手动全量部署入口不变；同一时刻不可混用两套实例，端口被占用应先核对归属，不结束未知进程。
+
+入口：抢词前端6111、完形前端6014、运营前端6016；Java6012/api/health（WebSocket6013）、Go6015/health、Word Agent6017/docs。网关运行应用仅在状态上报确认运行时展示对应六卡片。后续更新配置/镜像需同步 Launcher 登记并审核登录 manifest 的完整依赖哈希。当前用户登录清单验收通过，真实整机重启和完整业务链路仍未验收。

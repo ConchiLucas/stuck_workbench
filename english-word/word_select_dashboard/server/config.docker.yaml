@@ -113,9 +113,9 @@ mcp:
     addr: 8889
     separate: false
 minio:
-    endpoint: host.docker.internal:19100
-    access-key-id: conchi
-    secret-access-key: conchi123456
+    endpoint: "100.120.144.76:19100"
+    access-key-id: "" # Injected by MINIO_ACCESS_KEY via Viper.
+    secret-access-key: "" # Injected by MINIO_SECRET_KEY via Viper.
     use-ssl: false
     bucket-name: ai-file-navigation
     base-path: ""
@@ -200,7 +200,7 @@ qiniu:
     use-cdn-domains: false
 redis:
     name: ""
-    addr: host.docker.internal:6379
+    addr: "100.120.144.76:6379"
     password: ""
     db: 0
     useCluster: false

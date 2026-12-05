@@ -73,3 +73,7 @@ summary: 提供用户鉴权、单词学习、实时抢词对战、训练记录�
 
 - 复核日期：2026-08-01；源码基线：`dev` 分支。
 - 证据：`pom.xml`、启动类、Controller、Netty、Service、Mapper、`db/` 和部署文件。
+
+## 2026-11-21 · 登录存活检查
+
+增加匿名只读 `GET /api/health`，返回 status=ok 和服务名，不读取业务数据、执行迁移或公开配置。仅此 GET 放行，其余原鉴权保持。Book 登录镜像 `rob-english-word:book-login-20261121` 已通过离线 Maven 编译与实际 HTTP200 检查；它只证明 HTTP 服务存活，不代表数据库、Redis、WebSocket 或完整业务链路验收通过。

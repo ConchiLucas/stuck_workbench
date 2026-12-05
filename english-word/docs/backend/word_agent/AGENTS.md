@@ -64,3 +64,7 @@ summary: 执行句子生成、清洗句子评分、错词任务和 MiMo TTS，�
 
 - 复核日期：2026-08-01；源码基线：`dev` 分支。
 - 证据：`pyproject.toml`、FastAPI 路由、Service、CLI Runner、测试和部署文件。
+
+## 2026-11-21 · 仅 API 启动
+
+`WORD_AGENT_WRONG_WORD_PROCESSOR_ENABLED=false` 时服务仅启动 HTTP API，不启动错词队列处理器，不在启动时执行该处理器的建表、恢复或任务消费。错词事件接口返回503 `wrong_word_processor_disabled`，不会先入队。默认 true 保留原行为。该开关不影响显式调用其他生成/TTS接口的原能力，不能作为这些接口的授权或停用开关。Book 登录部署镜像 `word-agent:book-api-only-20261121` 已设置 false；已在独立空间 english-word-workforce 登记并启动，/health 与 /docs 返回200，登录项通过原 Launcher 管理。
